@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<h1>Payroll review</h1>{% if notice %}<p role="status" class="notice">{{notice}}</p>{% endif %}
+<section><h2>Import shift records</h2><form method="post" enctype="multipart/form-data">{% csrf_token %}
+<label>Shift roster <input type="file" name="roster" accept=".csv"></label><label>Clock punches <input type="file" name="punches" accept=".csv"></label><button>Import CSV</button></form></section>
+<section><h2>Shifts</h2><p>{{pending}} awaiting review · {{shifts|length}} total</p><table><thead><tr><th>Employee</th><th>Shift start</th><th>Review status</th><th>Gross (INR)</th><th></th></tr></thead><tbody>
+{% for s in shifts %}<tr><td>{{s.employee}}</td><td>{{s.start|date:"Y-m-d H:i"}}</td><td>{{s.status}}</td><td>{{s.pay|default_if_none:"—"}}</td><td><a href="{% url 'detail' s.pk %}">Review</a></td></tr>{% empty %}<tr><td colspan="5">Import the roster and punch CSV files to begin.</td></tr>{% endfor %}</tbody></table></section>
+<a class="action" href="/export/">Download approved payroll CSV</a>{% endblock %}

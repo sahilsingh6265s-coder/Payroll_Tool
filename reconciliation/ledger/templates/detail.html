@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<a href="/">← All shifts</a><h1>{{s.employee}} · shift review</h1><p>{{s.start|date:"Y-m-d H:i"}} to {{s.end|date:"Y-m-d H:i"}} · ₹{{s.rate}}/hour</p>
+<section><h2>Original punches</h2><p>{{status}}</p><ul>{% for p in s.punches.all %}<li>{{p.kind}} · {{p.stamp|date:"Y-m-d H:i:s"}}</li>{% empty %}<li>No punches received.</li>{% endfor %}</ul></section>
+<section><h2>Approve payable hours</h2><form method="post">{% csrf_token %}<input type="hidden" name="revision" value="{{s.revision}}">
+<label>Approved in <input required name="start" placeholder="YYYY-MM-DD HH:MM:SS" value="{{a|date:'Y-m-d H:i:s'}}"></label><label>Approved out <input required name="end" placeholder="YYYY-MM-DD HH:MM:SS" value="{{b|date:'Y-m-d H:i:s'}}"></label><label>Reason for approval or correction<br><textarea required name="reason"></textarea></label><button>Approve shift</button></form></section>
+<section><h2>Review history</h2>{% for r in s.history.all %}<p><b>{{r.actor}}</b> · {{r.timestamp|date:"Y-m-d H:i:s"}}<br>{{r.reason}}<br><small>{{r.before}} → {{r.after}}</small></p>{% empty %}<p>No reviews yet.</p>{% endfor %}</section>{% endblock %}
