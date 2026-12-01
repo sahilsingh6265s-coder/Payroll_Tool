@@ -111,4 +111,3 @@ See [START-HERE.md](START-HERE.md) for the full setup notes, PostgreSQL option, 
 ## Project origin and license
 
 The included HRMS source is based on [Frappe HR](https://github.com/frappe/hrms/tree/7216420935f6abe227a2fcb4a620995c6220f655). Its copyright notices and license are retained in [`license.txt`](license.txt). The reconciliation app, Windows launcher, setup guide, and Employee Checkin export integration are the project-specific additions.
-
